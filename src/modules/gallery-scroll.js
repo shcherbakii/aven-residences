@@ -18,7 +18,7 @@ const stateAt = (position) => {
 
   if (position < -HOLD) {
     const progress = clamp((-position - HOLD) / (1 - HOLD));
-    return { shift: -LEAVE_SHIFT * progress * progress, opacity: 1 - smooth(progress) };
+    return { shift: -LEAVE_SHIFT * progress * progress, opacity: 1 };
   }
 
   return { shift: 0, opacity: 1 };
@@ -26,7 +26,6 @@ const stateAt = (position) => {
 
 const initScrollMotion = (list) => {
   let entries = [];
-  let frame = 0;
 
   const measure = () => {
     entries = [...list.querySelectorAll(ITEM_SELECTOR)].map((item) => {
@@ -40,12 +39,13 @@ const initScrollMotion = (list) => {
   };
 
   const render = () => {
-    frame = 0;
     const middle = scrollY + innerHeight / 2;
 
     entries.forEach(({ media, center, half }) => {
       const position = (center - middle) / (innerHeight / 2 + half);
-      if (Math.abs(position) > 1.05) return;
+      const visible = Math.abs(position) <= 1.05;
+      media.style.willChange = visible ? 'transform, opacity' : '';
+      if (!visible) return;
 
       const { shift, opacity } = stateAt(position);
       media.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
@@ -53,18 +53,14 @@ const initScrollMotion = (list) => {
     });
   };
 
-  const request = () => {
-    if (!frame) frame = requestAnimationFrame(render);
-  };
-
   const refresh = () => {
     measure();
-    request();
+    render();
   };
 
   new ResizeObserver(refresh).observe(list);
   addEventListener('resize', refresh);
-  addEventListener('scroll', request, { passive: true });
+  addEventListener('scroll', render, { passive: true });
   refresh();
 };
 
