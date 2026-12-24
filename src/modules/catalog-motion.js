@@ -92,6 +92,7 @@ export default function initCatalogMotion() {
         ready = true;
         list.addHook('afterRender', (items) => {
           fadeIn();
+          requestAnimationFrame(() => window.ScrollTrigger?.refresh());
           return items;
         });
       });

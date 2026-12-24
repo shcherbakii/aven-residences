@@ -1,4 +1,5 @@
 import { prefersReducedMotion } from '../core/env.js';
+import createLightbox from '../core/lightbox.js';
 
 const SWAP_DELAY = 300;
 
@@ -13,53 +14,6 @@ const setupEdges = (track, wrap) => {
   addEventListener('resize', update);
   update();
   requestAnimationFrame(() => wrap.classList.add('is-ready'));
-};
-
-const setupLightbox = (dialog, stage, mainImage, images, getCurrent, show) => {
-  const image = dialog.querySelector('[data-gallery-lightbox-image]');
-  const counter = dialog.querySelector('[data-gallery-count]');
-  const count = images.length;
-  let index = 0;
-
-  const render = () => {
-    const source = images[index];
-    image.sizes = '100vw';
-    image.srcset = source.srcset;
-    image.src = source.src;
-    image.alt = mainImage.alt;
-    if (counter) counter.textContent = `${index + 1} / ${count}`;
-  };
-
-  const step = (direction) => {
-    index = (index + direction + count) % count;
-    render();
-  };
-
-  stage.addEventListener('click', () => {
-    index = getCurrent();
-    render();
-    dialog.showModal();
-  });
-
-  dialog.addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (button?.matches('[data-gallery-prev]')) step(-1);
-    else if (button?.matches('[data-gallery-next]')) step(1);
-    else if (
-      button?.matches('[data-gallery-close]') ||
-      event.target === dialog ||
-      event.target === dialog.firstElementChild
-    ) {
-      dialog.close();
-    }
-  });
-
-  dialog.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft') step(-1);
-    if (event.key === 'ArrowRight') step(1);
-  });
-
-  dialog.addEventListener('close', () => show(index));
 };
 
 export default function initGallery() {
@@ -106,5 +60,9 @@ export default function initGallery() {
   setupEdges(track, gallery.querySelector('[data-gallery-thumbs]') ?? track.parentElement);
 
   const dialog = document.querySelector('[data-gallery-lightbox]');
-  if (dialog) setupLightbox(dialog, stage, mainImage, images, () => current, show);
+  if (!dialog) return;
+
+  const lightbox = createLightbox(dialog, { onClose: show });
+  const slides = images.map((source) => ({ src: source.src, srcset: source.srcset, alt: mainImage.alt }));
+  stage.addEventListener('click', () => lightbox.open(slides, current));
 }
