@@ -19,18 +19,6 @@
   }
 }
 
-@media (hover: none), (pointer: coarse) {
-  html.is-motion .gallery_open:not(.is-shown) {
-    opacity: 0;
-    transform: translate3d(0, 2.5rem, 0);
-  }
-  html.is-motion .gallery_open {
-    transition:
-      opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
 @media (min-width: 992px) {
   .gallery_item:nth-child(15n + 1) {
     grid-column: 1 / 2;
@@ -132,7 +120,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gallery_list-wrap,
-  .gallery_open,
   .gallery_open .image-cover {
     transition-duration: 0s;
   }

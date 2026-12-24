@@ -64,25 +64,9 @@ const initScrollMotion = (list) => {
   refresh();
 };
 
-const initSoftReveal = (list) => {
-  const observer = new IntersectionObserver(
-    (records) => {
-      records.forEach(({ isIntersecting, target }) => {
-        if (!isIntersecting) return;
-        target.classList.add('is-shown');
-        observer.unobserve(target);
-      });
-    },
-    { rootMargin: '0px 0px -8% 0px' },
-  );
-
-  list.querySelectorAll(MEDIA_SELECTOR).forEach((media) => observer.observe(media));
-};
-
 export default function initGalleryScroll() {
   const list = document.querySelector('[data-gallery-list]');
   if (!list || prefersReducedMotion()) return;
 
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) initScrollMotion(list);
-  else initSoftReveal(list);
+  initScrollMotion(list);
 }
