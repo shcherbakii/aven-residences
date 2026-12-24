@@ -57,9 +57,31 @@ const initScrollMotion = (list) => {
   refresh();
 };
 
+const initCssMotion = (list) => {
+  const results = list.closest('.w-dyn-list');
+
+  window.FinsweetAttributes ||= [];
+  window.FinsweetAttributes.push([
+    'list',
+    (lists) => {
+      const instance = lists.find((item) => item.listElement === list);
+      if (!instance) return;
+
+      const enable = (items) => {
+        results.classList.add('is-scroll-ready');
+        return items;
+      };
+
+      instance.addHook('afterRender', enable);
+      if (!instance.currentHook) enable();
+    },
+  ]);
+};
+
 export default function initGalleryScroll() {
   const list = document.querySelector('[data-gallery-list]');
   if (!list || prefersReducedMotion()) return;
 
-  initScrollMotion(list);
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) initScrollMotion(list);
+  else initCssMotion(list);
 }
