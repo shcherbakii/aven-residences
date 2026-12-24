@@ -10,18 +10,15 @@ const smooth = (value) => value * value * (3 - 2 * value);
 
 const clamp = (value) => Math.min(Math.max(value, 0), 1);
 
-const stateAt = (position) => {
-  if (position > HOLD) {
-    const progress = smooth(clamp((position - HOLD) / (1 - HOLD)));
-    return { shift: ENTER_SHIFT * progress, opacity: 1 - progress };
-  }
+const shiftAt = (position) => {
+  if (position > HOLD) return ENTER_SHIFT * smooth(clamp((position - HOLD) / (1 - HOLD)));
 
   if (position < -HOLD) {
     const progress = clamp((-position - HOLD) / (1 - HOLD));
-    return { shift: -LEAVE_SHIFT * progress * progress, opacity: 1 };
+    return -LEAVE_SHIFT * progress * progress;
   }
 
-  return { shift: 0, opacity: 1 };
+  return 0;
 };
 
 const initScrollMotion = (list) => {
@@ -44,12 +41,8 @@ const initScrollMotion = (list) => {
     entries.forEach(({ media, center, half }) => {
       const position = (center - middle) / (innerHeight / 2 + half);
       const visible = Math.abs(position) <= 1.05;
-      media.style.willChange = visible ? 'transform, opacity' : '';
-      if (!visible) return;
-
-      const { shift, opacity } = stateAt(position);
-      media.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
-      media.style.opacity = opacity.toFixed(3);
+      media.style.willChange = visible ? 'transform' : '';
+      if (visible) media.style.transform = `translate3d(0, ${shiftAt(position).toFixed(2)}px, 0)`;
     });
   };
 
