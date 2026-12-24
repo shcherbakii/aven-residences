@@ -1,0 +1,16 @@
+{
+  "name": "aven-residences",
+  "version": "1.0.0",
+  "description": "Custom scripts for the Aven Residences Webflow site",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "format": "prettier --write src scripts"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "prettier": "^3.4.2"
+  },
+  "private": true,
+  "type": "module"
+}

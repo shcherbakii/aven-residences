@@ -1,0 +1,47 @@
+<style>
+[tabindex]:not([tabindex='-1']):focus-visible,
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible,
+input[type='file']:focus-visible {
+  outline: var(--_sizes---focus--width, 2px) solid var(--_theme---system--focus-state, #005fcc);
+  outline-offset: var(--_sizes---focus--offset, 2px);
+}
+
+::selection {
+  background-color: var(--_theme---system--selection-background);
+  color: var(--_theme---system--selection-text);
+  text-shadow: none;
+}
+
+.w-richtext > :not(div):first-child,
+.w-richtext > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+
+.w-richtext > :last-child,
+.w-richtext ul li:last-child,
+.w-richtext ol li:last-child {
+  margin-bottom: 0 !important;
+}
+
+.text-style-3lines,
+.text-style-2lines,
+.text-style-1line {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.text-style-3lines {
+  -webkit-line-clamp: 3;
+}
+
+.text-style-2lines {
+  -webkit-line-clamp: 2;
+}
+
+.text-style-1line {
+  -webkit-line-clamp: 1;
+}
+</style>
