@@ -219,10 +219,31 @@
       animation-timeline: --developments-cards;
     }
   }
+
+  @supports (animation-timeline: view()) {
+    .section_amenity.is-balance {
+      view-timeline: --amenity-balance block;
+    }
+    .amenity_media:is(.is-gym-small, .is-gym) {
+      animation: amenity-row linear both;
+      animation-timeline: --amenity-balance;
+      animation-range: contain 0% contain 50%;
+    }
+    .amenity_media:is(.is-cowork, .is-cowork-small) {
+      animation: amenity-row linear both;
+      animation-timeline: view();
+      animation-range: contain 0% contain 100%;
+    }
+  }
 }
 @keyframes connect-bar {
   to {
     transform: translateX(300%);
+  }
+}
+@keyframes amenity-row {
+  to {
+    transform: translate3d(calc(-100% * 110 / 226), 0, 0);
   }
 }
 
@@ -1112,6 +1133,9 @@ html.lenis body {
 
 @media (prefers-reduced-motion: reduce) {
   .location_marker::before {
+    animation: none;
+  }
+  .amenity_media {
     animation: none;
   }
   .places_home::before {
