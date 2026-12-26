@@ -24,7 +24,7 @@ const buildChars = (el, timeline, held, gsap) => {
   const masks = [];
 
   (lines.length ? lines : [el]).forEach((line, index) => {
-    const split = window.SplitText.create(line, { type: 'chars', deepSlice: false });
+    const split = window.SplitText.create(line, { type: 'words, chars', deepSlice: false });
     const grows = line.querySelectorAll('[data-grow-source]');
     const lineMasks = isPhone
       ? split.chars.map((char) => {
