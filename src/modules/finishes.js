@@ -1,4 +1,4 @@
-import { getStickyChild, syncPinOffset } from '../core/env.js';
+import { getStickyChild } from '../core/env.js';
 
 const ENTRY_POINT = 0.92;
 const MAX_PROGRESS = 0.9999;
@@ -12,7 +12,6 @@ const setupSwitcher = (section) => {
   let current = -1;
   let frame = 0;
   let seen = false;
-  let shift = syncPinOffset(section, sticky);
 
   const playReveals = () => {
     if (!seen) return;
@@ -33,7 +32,7 @@ const setupSwitcher = (section) => {
     frame = 0;
     const rect = section.getBoundingClientRect();
     const run = rect.height - (sticky ? sticky.offsetHeight : innerHeight);
-    const progress = run > 0 ? Math.min(Math.max((-rect.top - shift) / run, 0), MAX_PROGRESS) : 0;
+    const progress = run > 0 ? Math.min(Math.max(-rect.top / run, 0), MAX_PROGRESS) : 0;
 
     if (!seen && rect.top < innerHeight * ENTRY_POINT) seen = true;
     if (seen) activate(Math.floor(progress * count));
@@ -44,10 +43,7 @@ const setupSwitcher = (section) => {
   };
 
   addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', () => {
-    shift = syncPinOffset(section, sticky);
-    request();
-  });
+  addEventListener('resize', request);
   addEventListener('site:reveal', playReveals);
   update();
   items[0].parentElement.classList.add('is-ready');

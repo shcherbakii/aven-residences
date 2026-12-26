@@ -1,4 +1,4 @@
-import { getStickyChild, prefersReducedMotion, syncPinOffset } from '../core/env.js';
+import { getStickyChild, prefersReducedMotion } from '../core/env.js';
 
 const findHorizontalScroller = (frame) => {
   for (let parent = frame.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
@@ -16,9 +16,8 @@ const createSwitcherRange = (section, frame) => {
   const share = () => (section.offsetHeight - (sticky ? sticky.offsetHeight : innerHeight)) / items.length;
 
   return (target) => {
-    const shift = syncPinOffset(section, sticky);
-    target.rangeStart = `contain ${shift + index * share()}px`;
-    target.rangeEnd = `contain ${shift + (index + 1) * share()}px`;
+    target.rangeStart = `contain ${index * share()}px`;
+    target.rangeEnd = `contain ${(index + 1) * share()}px`;
   };
 };
 
