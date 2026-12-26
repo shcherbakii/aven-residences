@@ -220,16 +220,22 @@
     }
   }
 
+  .everyday_sticky {
+    top: var(--pin-offset, 0px);
+  }
+
   @supports (animation-timeline: view()) {
     .section_amenity.is-balance {
       view-timeline: --amenity-balance block;
     }
-    .amenity_media:is(.is-gym-small, .is-gym) {
+    .amenity_media:is(.is-gym-small, .is-gym, .is-gym-wide) {
+      --amenity-shift: calc((100vw - 2.25rem) * -238 / 354);
       animation: amenity-row linear both;
       animation-timeline: --amenity-balance;
       animation-range: contain 0% contain 50%;
     }
     .amenity_media:is(.is-cowork, .is-cowork-small) {
+      --amenity-shift: calc((100vw - 2.25rem) * -110 / 354);
       animation: amenity-row linear both;
       animation-timeline: view();
       animation-range: contain 0% contain 100%;
@@ -243,7 +249,7 @@
 }
 @keyframes amenity-row {
   to {
-    transform: translate3d(calc(-100% * 110 / 226), 0, 0);
+    transform: translate3d(var(--amenity-shift), 0, 0);
   }
 }
 

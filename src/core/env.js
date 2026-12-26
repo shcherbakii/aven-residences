@@ -38,3 +38,10 @@ export const storage = {
 
 export const getStickyChild = (section) =>
   [...section.children].find((child) => getComputedStyle(child).position === 'sticky');
+
+export const syncPinOffset = (section, sticky) => {
+  const holder = section.querySelector('[data-finishes-item]')?.parentElement;
+  if (!sticky || !holder) return 0;
+  sticky.style.setProperty('--pin-offset', `${parseFloat(getComputedStyle(sticky).paddingTop) - holder.offsetTop}px`);
+  return -parseFloat(getComputedStyle(sticky).top) || 0;
+};
